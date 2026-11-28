@@ -602,13 +602,14 @@ require('lazy').setup({
         clangd = {},
         gopls = {},
         -- pyright = {},
-        -- rust_analyzer = {},
+        rust_analyzer = {},
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
         --    https://github.com/pmizio/typescript-tools.nvim
         --
         -- But for many setups, the LSP (`ts_ls`) will work just fine
         ts_ls = {},
+        astro = {},
         terraformls = {},
 
         stylua = {}, -- Used to format Lua code
@@ -710,9 +711,11 @@ require('lazy').setup({
         javascriptreact = { 'eslint_d', 'prettier', stop_after_first = false },
         typescript = { 'eslint_d', 'prettier', stop_after_first = false },
         typescriptreact = { 'eslint_d', 'prettier', stop_after_first = false },
+        astro = { 'prettier' },
         terraform = { 'terraform_fmt' },
         ['terraform-vars'] = { 'terraform_fmt' },
         go = { 'goimports', 'gofumpt' },
+        rust = { 'rustfmt' },
       },
     },
   },
@@ -892,8 +895,10 @@ require('lazy').setup({
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter-intro`
     config = function()
       local parsers = {
+        'astro',
         'bash',
         'c',
+        'css',
         'diff',
         'go',
         'html',
@@ -910,6 +915,8 @@ require('lazy').setup({
         'typescript',
         'tsx',
         'javascript',
+        'rust',
+        'toml',
       }
       require('nvim-treesitter').install(parsers)
       vim.api.nvim_create_autocmd('FileType', {
