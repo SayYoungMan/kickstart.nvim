@@ -603,7 +603,18 @@ require('lazy').setup({
         gopls = {},
         -- pyright = {},
         rust_analyzer = {},
-        taplo = {},
+        taplo = {
+          settings = {
+            evenBetterToml = {
+              schema = {
+                catalogs = { 'https://taplo.tamasfe.dev/schema_index.json' },
+                associations = {
+                  ['Cargo\\.toml$'] = 'https://json.schemastore.org/cargo.json',
+                },
+              },
+            },
+          },
+        },
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
         --    https://github.com/pmizio/typescript-tools.nvim
