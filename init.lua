@@ -164,6 +164,9 @@ vim.o.scrolloff = 10
 -- See `:help 'confirm'`
 vim.o.confirm = true
 
+-- Read per-project .nvim.lua configs
+vim.o.exrc = true
+
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
@@ -621,6 +624,7 @@ require('lazy').setup({
         --
         -- But for many setups, the LSP (`ts_ls`) will work just fine
         ts_ls = {},
+        svelte = {},
         astro = {},
         terraformls = {},
 
@@ -927,6 +931,7 @@ require('lazy').setup({
         'typescript',
         'tsx',
         'javascript',
+        'svelte',
         'rust',
         'toml',
       }
