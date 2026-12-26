@@ -1,4 +1,4 @@
-local two_space_fts = { 'astro', 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'json', 'yaml' }
+local two_space_fts = { 'astro', 'svelte', 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'json', 'yaml' }
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = two_space_fts,
